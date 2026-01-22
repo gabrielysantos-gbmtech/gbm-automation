@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  gather_facts: false
+  roles:
+    - role: pm2_start
+      vars:
+        env: "{{ env }}"
+        applications:
+          - gbm-api # não tem Develop
+          - gbm-app-bi-backend          
+          - gbm-app-collector-backend 
+          - gbm-app-railroad-backend
+          - gbm-app-road-backend
+          - gbm-app-settings-backend
+          - gbm-app-integrations-backend
+          - gbm-app-maritime-backend
+          - gbm-app-guard-backend
+          - gbm-app-backoffice-backend
+          - gbm-app-powerbi-backend
+          - gbm-app-managerial-backend
+          - gbm-app-stoppage-processor-backend

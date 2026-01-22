@@ -1,0 +1,12 @@
+---
+applications:
+  - gbm-app-road-backend
+  - gbm-app-integrations-backend
+  - gbm-app-backoffice-backend
+
+aws_system_user: root
+aws_profile: default
+aws_access_key: ""
+aws_secret_key: ""
+aws_region: us-east-1
+aws_format: table

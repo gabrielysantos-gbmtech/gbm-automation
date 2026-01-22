@@ -1,0 +1,7 @@
+---
+
+- name: Install NodeJS libs
+  include_tasks: config_nodejs.yml
+
+- name: Install AWS CLI
+  include_tasks: config_aws_cli.yml

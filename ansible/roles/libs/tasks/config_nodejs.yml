@@ -1,0 +1,45 @@
+---
+
+- name: Install libs 
+  package: name={{ item }} state=present
+  with_items:
+    - nodejs
+    - npm
+    - python3
+    - unzip
+  become: true
+
+- name: check snap package
+  command: snap list | grep amazon-ssm-agent
+  register: snap_ssm_check
+  ignore_errors: true
+
+- name: debug
+  debug:
+    var: snap_ssm_check.stdout
+
+- name: Ensure SSM Agent is running (snap)
+  become: true
+  systemd:
+    name: snap.amazon-ssm-agent.amazon-ssm-agent.service
+    state: started
+    enabled: true
+
+- name: Install NVM for ubuntu user
+  shell: |
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+  args:
+    executable: /bin/bash
+    creates: /home/ubuntu/.nvm/nvm.sh
+  become: true
+  become_user: ubuntu
+
+- name: Install PM2 globally using NPM
+  shell: |
+    export NVM_DIR="$HOME/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    sudo npm install -g pm2
+  args:
+    executable: /bin/bash
+  become: true
+  become_user: ubuntu

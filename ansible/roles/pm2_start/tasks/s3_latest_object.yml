@@ -1,0 +1,33 @@
+---
+
+- name: Get latest s3 object
+  command: |
+    aws s3api list-objects-v2  --bucket backup-gbm-releases  --prefix "{{ repo }}"/"{{ env }}"   --query 'reverse(sort_by(Contents, &LastModified))[0].Key'  --output text
+  register: s3_latest_object
+
+- name: Display the name of the latest object found
+  ansible.builtin.debug:
+    msg: "The latest object is: {{ s3_latest_object.stdout_lines[0] }}"
+
+- name: Create directory if not exists
+  ansible.builtin.file:
+    path: "{{ download_dest }}/{{repo}}/{{ env }}"
+    state: directory
+    mode: '0755' 
+    owner: ubuntu 
+    group: ubuntu
+
+- name: Download the latest S3 object
+  amazon.aws.s3_object:
+    bucket: "{{ bucket_name }}"
+    object: "{{ s3_latest_object.stdout_lines[0] }}"
+    dest: "{{ download_dest }}/{{ s3_latest_object.stdout_lines[0] }}"
+    mode: get
+
+- name: Extract the downloaded object
+  ansible.builtin.unarchive:
+    src: "{{ download_dest }}/{{ s3_latest_object.stdout_lines[0] }}"
+    dest: "{{ download_dest }}/{{ repo }}/"
+    remote_src: yes
+    owner: ubuntu
+    group: ubuntu

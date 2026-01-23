@@ -1,0 +1,16 @@
+---
+
+- name: Start application with PM2
+  shell: |
+    export NVM_DIR="/home/ubuntu/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    nvm install 22.22.0
+    nvm use 22.22.0
+    cd /home/ubuntu/pm2_deployments/{{ repo }}
+    pm2 start ecosystem.config.js --update-env
+    pm2 save
+  args:
+    chdir: /home/ubuntu/pm2_deployments/{{ repo }}
+    executable: /bin/bash
+  become: true
+  become_user: ubuntu

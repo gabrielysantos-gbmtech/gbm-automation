@@ -1,0 +1,6 @@
+---
+- hosts: localhost
+  gather_facts: false
+  roles:
+    - role: libs
+    - role: pm2_start

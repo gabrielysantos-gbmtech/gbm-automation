@@ -1,0 +1,15 @@
+---
+
+- hosts: localhost
+  tasks:
+    - name: Restart
+      shell: |
+        export NVM_DIR="/home/ubuntu/.nvm"
+        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+        nvm use install 22.0.0
+        nvm use 22.0.0
+        pm2 restart gbm-app-railroad-backend
+      args:
+        executable: /bin/bash
+      become: true
+      become_user: ubuntu
